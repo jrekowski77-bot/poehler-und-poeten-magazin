@@ -56,19 +56,23 @@ function page(path,title,description,main,a) {
 }
 
 function book(b) {
+  assert(b.available === undefined || typeof b.available === 'boolean');
+  return `<article><p class="pp-label">${esc(b.author)}</p>
+    <h3>${esc(b.title)}</h3><p>${esc(b.description)}</p>
+    ${external(b.href,'Zum Verlag')}${b.available === false ? '' : offer(b)}</article>`;
+}
+function offer(b) {
   const url = new URL(b.affiliate), params=url.searchParams;
   const target = new URL(params.get('ued'));
   assert(url.origin==='https://www.awin1.com' && url.pathname==='/cread.php' &&
     params.get('awinmid')==='11364' && params.get('awinaffid')==='3191596' && params.size===3 &&
     target.origin==='https://www.medimops.de' && /^\/[a-z0-9-]+-M[0-9X]+\.html$/i.test(target.pathname) &&
     !target.search && !target.hash && !url.username && !target.username && b.edition);
-  return `<article><p class="pp-label">${esc(b.author)}</p>
-    <h3>${esc(b.title)}</h3><p>${esc(b.description)}</p>
-    ${external(b.href,'Zum Verlag')}
+  return `
     <div class="pp-ad"><strong>Werbung · Affiliate-Link</strong><br>
     <span class="pp-edition">${esc(b.edition)}</span><br>
     ${external(b.affiliate,'Gebraucht bei medimops ansehen',true)}<br>
-    Bei einem Kauf über diesen Link können wir eine Provision erhalten.</div></article>`;
+    Bei einem Kauf über diesen Link können wir eine Provision erhalten.</div>`;
 }
 const card = a => `<article class="pp-story-card">${photo(a)}<div class="pp-story-body">
   <p class="pp-label">${esc(a.label)}</p>
