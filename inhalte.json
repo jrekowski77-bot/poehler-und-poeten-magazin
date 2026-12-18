@@ -1,4 +1,4 @@
-window.MAGAZIN = {
+{
   "books": [
     {
       "title": "Spieltage",
@@ -26,8 +26,86 @@ window.MAGAZIN = {
     }
   ],
   "articles": {
+    "zaun": {
+      "slug": "ein-meter-am-zaun",
+      "category": "Kurvenkultur",
+      "label": "Kreisliga · Fiktive Szene",
+      "published": "2026-12-18",
+      "title": "Ein Meter am Zaun.",
+      "lead": "Auf dem ganzen Sportplatz hast du freie Platzwahl. Und doch stehst du seit zwanzig Jahren an derselben Stelle.",
+      "body": [
+        "Zwei Schritte rechts von der Mittellinie, da, wo der Lack vom Geländer ab ist. Links von dir der Mann, der jedes Abseits sieht. Auch das am anderen Ende. Rechts bleibt erst mal eine Lücke.",
+        "Du könntest heute unter das kleine Dach vor dem Vereinsheim gehen. Es nieselt, der Wind kommt quer über den Platz und das Wasser läuft dir vom Ärmel in den Pappbecher. Unter dem Dach sind noch drei Bänke frei.",
+        "Du bleibst stehen.",
+        "Nach einer Viertelstunde kommt von hinten eine Stimme. „Und?“ Du sagst „Null null“ und rückst einen halben Schritt nach links. Eine Hand legt sich auf das blanke Stück Metall neben deiner.",
+        "Versuch mal, jemandem zu erklären, warum du bei dem Wetter zum Fußball gehst. Am besten genau jetzt."
+      ],
+      "question": "Neben wem stehst du sonntags am Platz?",
+      "book": "Fever Pitch",
+      "image": "./images/tribuene-farbe-YYX3IB3J.jpg",
+      "alt": "Leere Betonstufen und Metallgeländer in einem alten Fußballstadion"
+    },
+    "nia": {
+      "slug": "was-wurde-aus-nia-kuenzer",
+      "category": "Fußballköpfe",
+      "label": "Was wurde aus …? · Frauenfußball",
+      "published": "2026-12-18",
+      "event": "2003-10-12",
+      "title": "Was wurde aus Nia Künzer?",
+      "lead": "Renate Lingor richtet sich die Haare und ruft einen Namen. Zehn Minuten zuvor saß die Frau, die jetzt gemeint ist, noch auf der Bank.",
+      "body": [
+        "Carson, 12. Oktober 2003. Im WM-Finale gegen Schweden steht es nach 90 Minuten 1:1. In der Verlängerung gilt die Golden-Goal-Regel. Wer trifft, beendet das Spiel.",
+        "In der 98. Minute schlägt Lingor den Freistoß. Nia Künzer steigt hoch und köpft Deutschland zum ersten WM-Titel der Frauen. Die Schwedinnen kommen nicht einmal mehr zum Anstoß.",
+        "Zwanzig Jahre später erzählt Künzer im kicker, wie vertraut ihr die Szene war. Lingor und sie hatten diesen Ablauf schon beim 1. FFC Frankfurt geübt. Zu den Bildern, die ihr geblieben sind, gehört die kleine Geste vor dem Freistoß.",
+        "Später erklärte Künzer solche Szenen als Expertin in der ARD. Daneben arbeitete sie beim Regierungspräsidium Gießen. Am 1. Januar 2024 übernahm sie beim DFB die neu geschaffene Position der Sportdirektorin. Im Juni 2025 verlängerte der Verband ihren Vertrag bis 2029.",
+        "Zu ihrem Aufgabenbereich gehören auch die U 19, U 20 und U 23. Dort spielen die Frauen, deren Namen man beim nächsten Freistoß vielleicht schon kennen wird."
+      ],
+      "sources": [
+        {
+          "label": "Nia Künzer im Interview mit dem kicker",
+          "url": "https://www.kicker.de/kuenzer-ueber-ersten-wm-titel-2003-spielten-morgens-um-5-auf-einem-parkplatz-973104/artikel"
+        },
+        {
+          "label": "Der DFB über das Finale 2003",
+          "url": "https://www.dfb.de/news/detail/kuenzers-koepfchen-mit-golden-goal-zum-ersten-wm-titel-255708"
+        },
+        {
+          "label": "Künzers Aufgaben beim DFB",
+          "url": "https://www.dfb.de/news/sportdirektorin-nia-kuenzer-verlaengert-beim-dfb-bis-2029/"
+        }
+      ],
+      "image": "./images/schuhe-farbe-S7PDX7FU.jpg",
+      "alt": "Getragene Lederfußballschuhe und ein Ball auf nassem Rasen"
+    },
+    "lusail": {
+      "slug": "kolo-muani-123-minute",
+      "category": "Unvergessene Spiele",
+      "label": "WM-Finale · 2022",
+      "published": "2026-12-18",
+      "event": "2022-12-18",
+      "title": "Zweimal Kolo Muani, zweimal Martínez",
+      "lead": "Kurz vor Schluss hat Randal Kolo Muani den WM-Titel auf dem Fuß. Wenig später steht er wieder vor demselben Torwart.",
+      "body": [
+        "Lusail, 18. Dezember 2022. Mit zwei Toren hat Kylian Mbappé aus einem 0:2 ein 2:2 gemacht. In der Verlängerung treffen erst Lionel Messi und dann noch einmal Mbappé. 3:3.",
+        "In der 123. Minute kommt Randal Kolo Muani vor Emiliano Martínez zum Schuss. Der argentinische Torwart bekommt den Fuß an den Ball. Es geht ins Elfmeterschießen.",
+        "Dort steht es 3:1 für Argentinien, als Kolo Muani zum Punkt geht. Wieder Martínez. Diesmal schießt der Franzose scharf in die Mitte. Tor.",
+        "Im ersten Duell hätte sein Treffer das Finale kurz vor Schluss entscheiden können. Im zweiten reicht er gerade, damit noch einer schießen muss. Gonzalo Montiel tritt an. 4:2."
+      ],
+      "sources": [
+        {
+          "label": "Spielbericht und Elfmeterschießen beim ORF",
+          "url": "https://sport.orf.at/stories/3105640"
+        },
+        {
+          "url": "https://www.kicker.de/argentinien-gegen-frankreich-2022-weltmeisterschaft-4656801/ticker",
+          "label": "Die letzten Minuten im kicker-Liveticker"
+        }
+      ],
+      "image": "./images/flutlicht-farbe-IPPVHG2P.jpg",
+      "alt": "Blick aus einer dicht besetzten Stehkurve auf einen Platz unter Flutlicht"
+    },
     "titel": {
-      "label": "Titelgeschichte · Bundesliga 1996",
+      "label": "Bundesliga · 1996",
       "title": "Zwei Freunde. Ein Abstiegskampf.",
       "lead": "1990 werden Rudi Völler und Andi Brehme zusammen Weltmeister. Sechs Jahre später reicht dem einen ein Unentschieden. Für den anderen steht der Klassenerhalt auf dem Spiel.",
       "body": [
@@ -40,7 +118,12 @@ window.MAGAZIN = {
       "source": {
         "label": "Spielchronik von Bayer 04",
         "url": "https://www.bayer04.de/de-de/news/bayer04/spiel-des-monats-vor-30-jahren-rettung-in-letzter-sekunde"
-      }
+      },
+      "slug": "zwei-freunde-ein-abstiegskampf",
+      "category": "Unvergessene Spiele",
+      "published": "2026-12-18",
+      "book": "Spieltage",
+      "event": "1996-05-18"
     },
     "trikot": {
       "label": "Nationalelf · 1990",
@@ -51,12 +134,16 @@ window.MAGAZIN = {
         "Nach dem Krieg ist Grün als Ausweichfarbe für die Nationalelf belegt. Der DFB dokumentiert die Premiere gegen die Türkei am 17. Juni 1951 in Berlin. Die oft erzählte Irland-Geschichte passt nicht zu den Spielbögen. Der erste Nachkriegsgegner war 1950 die Schweiz.",
         "Die Deutsche Welle führt die Farbwahl auf das Grün im DFB-Logo zurück. Der DFB beschreibt Grün in seiner Trikotgeschichte als Hoffnungsfarbe des Neubeginns."
       ],
-      "image": "./images/schuhe-farbe-S7PDX7FU.jpg",
-      "alt": "Getragene Lederfußballschuhe und ein Ball auf nassem Rasen",
+      "image": "./images/kurve-farbe-7KF2HYXK.jpg",
+      "alt": "Fans mit einem gestreiften Schal auf der Tribüne",
       "source": {
         "label": "DFB zur Premiere des grünen Trikots",
         "url": "https://www.dfb.de/news/detail/drei-duelle-in-berlin-immer-besondere-spiele-256876/"
-      }
+      },
+      "slug": "warum-deutschland-in-gruen-spielte",
+      "category": "Weißt du noch?",
+      "published": "2026-12-18",
+      "event": "1990-07-04"
     },
     "finale": {
       "label": "WM-Geschichte · 1974",
@@ -71,7 +158,11 @@ window.MAGAZIN = {
       "source": {
         "label": "Rückblick des Eintracht Frankfurt Museums",
         "url": "https://museum.eintracht.de/news/die-wm-geschichte-die-gastgeber-setzen-sich-durch-177806/"
-      }
+      },
+      "slug": "nach-dem-wm-finale-1974",
+      "category": "Weißt du noch?",
+      "published": "2026-12-18",
+      "event": "1974-07-07"
     },
     "basler": {
       "label": "Anekdote · Mario Basler",
@@ -86,10 +177,13 @@ window.MAGAZIN = {
       "source": {
         "label": "Basler bei Markus Lanz (YouTube)",
         "url": "https://www.youtube.com/watch?v=2MK5nslVlMM&t=714s"
-      }
+      },
+      "slug": "basler-und-die-kneipenrechnung",
+      "category": "Fußballköpfe",
+      "published": "2026-12-18"
     },
     "jubilaeum": {
-      "label": "50. Jahrestag · 27. November 1976",
+      "label": "Bundesliga · 27. November 1976",
       "title": "Als auf dem Betzenberg Schluss war",
       "lead": "Fortuna Düsseldorf führt 1:0. Dann fliegen Flaschen aufs Spielfeld. Am Ende steht ein zweites Düsseldorfer Tor in der Tabelle.",
       "body": [
@@ -101,7 +195,12 @@ window.MAGAZIN = {
       "source": {
         "label": "Spielabbruch in der Bundesliga-Chronik",
         "url": "https://www.kicker-freunde.de/nebel-getraenkewurfe-pfostenbruch-die-acht-abgebrochenen-bundesligapartien/"
-      }
+      },
+      "slug": "spielabbruch-betzenberg-1976",
+      "category": "Unvergessene Spiele",
+      "published": "2026-12-18",
+      "book": "Spieltage",
+      "event": "1976-11-27"
     },
     "wm1986": {
       "label": "Zeitreise · WM 1986",
@@ -116,7 +215,11 @@ window.MAGAZIN = {
       "source": {
         "label": "FIFA-Spielbericht zum Finale 1986",
         "url": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/remembering-maradona-golden-moments-argentina-mexico-1986"
-      }
+      },
+      "slug": "das-finale-in-gruen",
+      "category": "Unvergessene Spiele",
+      "published": "2026-12-18",
+      "event": "1986-06-29"
     },
     "wm2002": {
       "label": "Zeitreise · WM 2002",
@@ -131,7 +234,11 @@ window.MAGAZIN = {
       "source": {
         "label": "Zeitgenössischer Spielbericht im Guardian",
         "url": "https://www.theguardian.com/football/2002/jun/22/worldcupfootball2002.sport13"
-      }
+      },
+      "slug": "die-hand-auf-der-linie",
+      "category": "Unvergessene Spiele",
+      "published": "2026-12-18",
+      "event": "2002-06-21"
     },
     "wm2014": {
       "label": "Zeitreise · WM 2014",
@@ -146,13 +253,18 @@ window.MAGAZIN = {
       "source": {
         "label": "Kloses 16 WM-Tore im FIFA-Archiv",
         "url": "https://www.fifa.com/en/articles/watch-miroslav-klose-goals-record"
-      }
+      },
+      "slug": "kloses-16-wm-tor",
+      "category": "Fußballköpfe",
+      "published": "2026-12-18",
+      "book": "Miro",
+      "event": "2014-07-08"
     }
   },
   "cards": [
-    "trikot",
-    "finale",
-    "basler"
+    "nia",
+    "basler",
+    "trikot"
   ],
   "timeline": [
     {
@@ -195,5 +307,16 @@ window.MAGAZIN = {
       "alt": "Blick aus einer dicht besetzten Stehkurve auf einen Platz unter Flutlicht",
       "story": "wm2014"
     }
+  ],
+  "hero": "zaun",
+  "questions": [
+    "Wer hat dich zum ersten Mal mit ins Stadion genommen?",
+    "Welches Spiel kennst du noch, obwohl du das Ergebnis vergessen hast?",
+    "Wo lief bei euch am Samstag die Radiokonferenz?",
+    "Welchen Platz würdest du gern noch einmal betreten?",
+    "Was stand auf deinem ersten Fanschal?",
+    "Wie hieß der Mensch, der bei euch die Tore aufgeschlossen hat?",
+    "Welcher Auswärtsweg hat sich trotz Niederlage gelohnt?",
+    "Welchen Satz vom Spielfeldrand hörst du heute noch?"
   ]
-};
+}

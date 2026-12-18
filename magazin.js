@@ -1,42 +1,5 @@
 "use strict";
-const {articles, cards, timeline, books} = window.MAGAZIN;
 const find = selector => document.querySelector(selector);
-function element(tag, classes = "", ...parts) {
-  const node = document.createElement(tag);
-  if (classes) node.className = classes;
-  node.append(...parts);
-  return node;
-}
-function arrow(external = false) {
-  const icon = element("span", external ? "pp-arrow pp-external" : "pp-arrow", external ? "" : "→");
-  icon.setAttribute("aria-hidden", "true");
-  return icon;
-}
-function photo(item, eager = false) {
-  const img = element("img");
-  img.alt = item.alt;
-  img.loading = eager ? "eager" : "lazy";
-  img.decoding = "async";
-  img.src = item.image;
-  return element("figure", "pp-photo", img, element("figcaption", "", "KI-generierte Illustration"));
-}
-function link(text, href, sponsored = false) {
-  const a = element("a", "pp-text-link", text + " ", arrow(true));
-  if (/^https:\/\//i.test(href)) a.href = href;
-  a.target = "_blank";
-  a.rel = sponsored ? "sponsored nofollow noopener noreferrer" : "noreferrer";
-  return a;
-}
-function readButton(story, text, classes = "pp-text-link") {
-  const button = element("button", classes, text);
-  button.type = "button";
-  if (classes !== "pp-card-link") button.append(" ", arrow());
-  button.onclick = () => showArticle(story);
-  return button;
-}
-const label = text => element("p", "pp-label", text);
-const paragraph = text => element("p", "", text);
-
 // Hauptmenü
 const menu = find(".pp-menu");
 const nav = find("#pp-main-nav");
@@ -51,108 +14,96 @@ nav.onkeydown = event => {
   if (event.key === "Escape") { toggleMenu(false); menu.focus(); }
 };
 
-// Lesefenster
-const dialog = find("dialog");
-function showArticle(story) {
-  const title = element("h2", "", story.title);
-  title.id = "pp-dialog-title";
-  const article = find(".pp-article");
-  article.replaceChildren(label(story.label), title, element("p", "pp-article-lead", story.lead),
-    photo(story), ...story.body.map(paragraph));
-  if (story.source?.url) article.append(link(story.source.label, story.source.url));
-  dialog.showModal();
-  dialog.scrollTop = 0;
-  document.body.style.overflow = "hidden";
-}
-find(".pp-close").onclick = () => dialog.close();
-dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
-dialog.onclose = () => { document.body.style.overflow = ""; };
-
-// Titelgeschichte und Karten
-const hero = articles.titel;
-const headline = element("h1");
-headline.id = "pp-hero-title";
-if (hero.title === "Zwei Freunde. Ein Abstiegskampf.") {
-  headline.append("Zwei Freunde.", element("br"), "Ein Abstiegs\u00adkampf.");
-} else headline.textContent = hero.title;
-find(".pp-hero-copy").append(
-  element("p", "pp-label", element("span", "pp-marker", "Titelgeschichte"),
-    element("span", "", hero.label.replace(/^Titelgeschichte · /, "").replace(/ (\d{4})$/, " · $1"))),
-  headline, element("p", "pp-hero-lead", hero.lead), readButton(hero, "Geschichte lesen", "pp-button pp-dark"));
-find(".pp-hero").append(photo(hero, true));
-for (const id of cards) {
-  const story = articles[id];
-  find(".pp-story-grid").append(element("article", "pp-story-card", photo(story),
-    element("div", "pp-story-body", label(story.label),
-      element("h3", "", readButton(story, story.title, "pp-card-link")),
-      paragraph(story.lead), element("span", "pp-story-arrow", arrow()))));
-}
-
-// Jubiläum und Zeitreisen
-const special = articles.jubilaeum;
-const heading = element("h3", "", special.title);
-heading.id = "pp-anniversary-title";
-find(".pp-anniversary-copy").append(label(special.label), heading, paragraph(special.lead),
-  readButton(special, "Jubiläumsgeschichte lesen"));
-find(".pp-anniversary").append(photo(special));
+const tabs = [...document.querySelectorAll(".pp-tabs button")];
 function selectEra(index) {
-  const era = timeline[index];
-  const story = articles[era.story];
   tabs.forEach((tab, i) => {
     tab.setAttribute("aria-selected", String(index === i));
     tab.tabIndex = index === i ? 0 : -1;
+    const panel = document.getElementById(tab.getAttribute("aria-controls"));
+    panel.setAttribute("role", "tabpanel");
+    panel.hidden = i !== index;
   });
-  const panel = find("#pp-era-panel");
-  panel.setAttribute("aria-labelledby", tabs[index].id);
-  const year = element("p", "pp-year", era.year);
-  year.setAttribute("aria-hidden", "true");
-  panel.replaceChildren(element("div", "pp-era-copy", year, label(era.date),
-    element("h3", "", story.title), paragraph(story.lead), readButton(story, "Zeitreise lesen")), photo(era));
 }
-const tabs = timeline.map((era, i) => {
-  const tab = element("button", "", era.tab);
-  tab.id = "pp-era-" + i;
-  tab.setAttribute("role", "tab");
-  tab.setAttribute("aria-controls", "pp-era-panel");
-  tab.onclick = () => selectEra(i);
-  tab.onkeydown = event => {
-    const n = timeline.length;
-    const target = {Home:0, End:n-1, ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n}[event.key];
-    if (Number.isInteger(target)) {
-      event.preventDefault();
-      selectEra(target);
-      tabs[target].focus();
-    }
-  };
-  return tab;
-});
-find(".pp-tabs").append(...tabs);
-selectEra(Math.min(2, tabs.length - 1));
+if (tabs.length) {
+  const bar = find(".pp-tabs");
+  bar.hidden = false;
+  bar.setAttribute("role","tablist");
+  tabs.forEach((tab, i) => {
+    tab.setAttribute("role","tab");
+    tab.onclick = () => selectEra(i);
+    tab.onkeydown = event => {
+      const n = tabs.length;
+      const target = {Home:0, End:n-1, ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n}[event.key];
+      if (Number.isInteger(target)) {
+        event.preventDefault();
+        selectEra(target);
+        tabs[target].focus();
+      }
+    };
+  });
+  selectEra(Math.min(2,tabs.length-1));
+}
 
-// Lesetipps mit optionaler Gebrauchtoption
-function isPartnerLink(address) {
-  try {
-    const url = new URL(address);
-    const params = url.searchParams;
-    const target = new URL(params.get("ued"));
-    return url.origin === "https://www.awin1.com" && url.pathname === "/cread.php" &&
-      params.get("awinmid") === "11364" && params.get("awinaffid") === "3191596" &&
-      [...params].length === 3 && target.origin === "https://www.medimops.de" &&
-      /^\/[a-z0-9-]+-M[0-9X]+\.html$/i.test(target.pathname) &&
-      !target.search && !target.hash && !url.username && !target.username;
-  } catch { return false; }
+function rotateFeatures() {
+  // Berliner Kalendertag statt Zeitabstand in Stunden, auch bei Sommerzeit.
+  const day = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Berlin"}).format(new Date());
+  const count = (Date.parse(day) - Date.parse("2026-12-14")) / 86400000;
+  const week = Math.floor(count / 7);
+  const cycle = (index,n) => ((index%n)+n)%n;
+  const block = find("[data-rotation]");
+  const items = [...block.children];
+  const anniversary = items.find(row=>row.dataset.day.slice(5)===day.slice(5) && row.dataset.day<day);
+  const weekend = cycle(count,7)>=5;
+  const pool = Number(block.dataset.rotation) || items.length;
+  const pinned = location.hash === "#jubilaeum-betzenberg-1976" && items.find(row=>row.dataset.day==="1976-11-27");
+  const featured = pinned || anniversary || items[cycle(week+(weekend?1:0),pool)];
+  for (const row of items) row.hidden = row!==featured;
+  const years = Number(day.slice(0,4))-Number(featured.dataset.day.slice(0,4));
+  featured.querySelector(".pp-label span").textContent = featured===anniversary
+    ? "Heute vor "+years+(years===1?" Jahr":" Jahren")
+    : weekend?"Wochenendlektüre":"Aus dem Archiv";
+  const letter = find("#leserpost");
+  const questions = JSON.parse(letter.dataset.questions);
+  const q = questions[cycle(week,questions.length)];
+  letter.querySelector("h2").textContent=q;
+  letter.querySelector("a").href="mailto:jr@poehlerundpoeten.de?subject="+encodeURIComponent("Eure Geschichten – "+q);
 }
-for (const book of books) {
-  const item = element("article", "", label(book.author), element("h3", "", book.title), paragraph(book.description));
-  const publisher = link("Zum Verlag", book.href);
-  publisher.setAttribute("aria-label", book.title + " beim Verlag ansehen");
-  item.append(publisher);
-  if (book.affiliate && book.edition && isPartnerLink(book.affiliate)) {
-    item.append(element("div", "pp-ad",
-      element("strong", "", "Werbung · Affiliate-Link"), element("br"),
-      element("span", "pp-edition", book.edition), element("br"),
-      link("Gebraucht bei medimops ansehen", book.affiliate, true), element("br"),
-      "Bei einem Kauf über diesen Link können wir eine Provision erhalten."));
+if (find("[data-rotation]")) {
+  rotateFeatures();
+  window.addEventListener("hashchange",rotateFeatures);
+  window.addEventListener("pageshow",rotateFeatures);
+  document.addEventListener("visibilitychange",()=>{ if (!document.hidden) rotateFeatures(); });
+}
+
+const filters = find(".pp-filter");
+if (filters) {
+  filters.hidden=false;
+  const search = filters.querySelector("input");
+  const select = filters.querySelector("select");
+  const list = [...document.querySelectorAll(".pp-list a")];
+  const normal = text => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replaceAll("ß","ss");
+  function filter() {
+    const terms=normal(search.value.trim()).split(/\s+/);
+    let n=0;
+    for (const link of list) {
+      const text=normal(link.textContent+" "+link.dataset.keywords);
+      link.hidden=!!(select.value && select.value!==link.dataset.category) || !terms.every(w=>text.includes(w));
+      if (!link.hidden) n++;
+    }
+    find(".pp-count").textContent = n===0?"Kein Treffer. Probiere einen anderen Namen oder ein anderes Jahr.":n+(n===1?" Geschichte":" Geschichten");
   }
-  find(".pp-book-list").append(item);
+  search.oninput=select.onchange=filter;
+  filters.querySelector("button").onclick=()=>{ search.value=select.value=""; filter(); search.focus(); };
+  window.addEventListener("pageshow",filter);
+}
+const copy=find("#copy");
+if (copy && navigator.clipboard) {
+  copy.hidden=false;
+  copy.onclick=async()=>{
+    const url = find('link[rel="canonical"]').href;
+    try {
+      await navigator.clipboard.writeText(url);
+      copy.nextElementSibling.textContent="Link kopiert";
+    } catch { copy.nextElementSibling.textContent=url; }
+  };
 }
