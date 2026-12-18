@@ -174,4 +174,3 @@ ${paths.map(url=>`<url><loc>${url}</loc></url>`).join('\n')}
 </urlset>\n`);
 writeFileSync('dist/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 console.log(paths.length,'Seiten erstellt');
-

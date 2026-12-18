@@ -39,10 +39,17 @@ for (const page of pages) {
 }
 console.log(pages.length,'Seiten, alle internen Ziele und Lesetipps geprüft.');
 if(process.argv.includes('--live')){
+  let badges=0;
   for (const file of files) {
     const url = origin+publicPath(file);
-    const body = execFileSync('curl',['--max-time','20','--retry','2','-fsS','--compressed',url],{maxBuffer:10e6});
-    assert(body.equals(readFileSync(new URL(file,base))),url);
+    const body = execFileSync('curl',['--max-time','20','--retry','2','-fsS','-H','Accept-Encoding: identity',url],{maxBuffer:10e6});
+    const local=readFileSync(new URL(file,base));
+    if (body.equals(local)) continue;
+    // Netlify ergänzt bei manchen HTML-Antworten sein öffentliches Badge.
+    assert(file.endsWith('.html') && body.subarray(0,local.length).equals(local),url);
+    const suffix=body.subarray(local.length).toString();
+    assert(/^<script async src="\/\.netlify\/scripts\/hud\?variant=public"(?: data-[a-z-]+="[\w.-]+")+><\/script>\s*$/.test(suffix),url);
+    badges++;
   }
-  console.log(files.length,'Dateien auf der Hauptdomain identisch.');
+  console.log(files.length,'Dateien stimmen überein. Netlify-Badge auf',badges,'Seiten.');
 }

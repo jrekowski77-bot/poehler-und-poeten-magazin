@@ -25,4 +25,3 @@ Der lokale Server dient zum Lesen und Testen. Die fertige Website liegt in dist/
 - Die Fragen unter questions wechseln montags nach Berliner Zeit. Für ein bestimmtes Datum die Frage über den Index der Woche seit Montag, 14.12.2026, modulo Anzahl der Fragen setzen. Am Wochenende erscheint ein weiterer Archivtext. Passende Jahrestage haben Vorrang.
 
 Vor dem Veröffentlichen Quellen und Rechte prüfen, Startseite, Artikel und Archiv mobil und am Desktop testen. Bei einer neuen Ausgabe die bisherigen Lesetipps, die Quellen und die rechtlichen Angaben erhalten. Für die Veröffentlichung ist die separate Donnerstagsaufgabe vorgesehen. Sie sendet keine E-Mails und ändert keine Domain-Einstellungen.
-
